@@ -1,0 +1,77 @@
+{
+  "name": "truehear-audio-library-node",
+  "version": "1.0.0",
+  "description": "Native Node.js audio device listing and default-device switching library.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.js.map",
+    "dist/**/*.d.ts",
+    "dist/**/*.d.ts.map",
+    "prebuilds",
+    "include",
+    "src",
+    "binding.gyp",
+    "README.md",
+    "LICENSE"
+  ],
+  "gypfile": true,
+  "scripts": {
+    "install": "node-gyp-build",
+    "clean:dist": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "clean:prebuilds": "node -e \"require('fs').rmSync('prebuilds', { recursive: true, force: true })\"",
+    "clean:native": "node-gyp clean",
+    "build:native": "node-gyp rebuild",
+    "build:native:debug": "node-gyp rebuild --debug",
+    "build:ts": "npm run clean:dist && tsc -p tsconfig.lib.json",
+    "copy:prebuild": "node scripts/copy-prebuild.cjs",
+    "build:prebuild": "npm run clean:prebuilds && npm run build:native && npm run copy:prebuild",
+    "build": "npm run build:native && npm run build:ts",
+    "build:package": "npm run build:ts && npm run build:prebuild",
+    "prepack": "npm run build:package",
+    "typecheck": "tsc -b",
+    "test:native": "node node/tests/native.test.cjs",
+    "test:list": "tsx node/tests/list.devices.ts",
+    "test:set": "tsx node/tests/set.device.ts",
+    "test": "npm run test:native && npm run test:list",
+    "pack:check": "npm pack --dry-run",
+    "pack:local": "npm pack"
+  },
+  "keywords": [
+    "audio",
+    "device",
+    "windows",
+    "core-audio",
+    "wasapi",
+    "node-api",
+    "napi",
+    "native-addon",
+    "default-audio-device"
+  ],
+  "author": "@truehear team",
+  "license": "ISC",
+  "dependencies": {
+    "node-gyp-build": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "node-gyp": "^13.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.0.0"
+  }
+}
