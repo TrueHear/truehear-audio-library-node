@@ -51,7 +51,6 @@ coverage/
 .DS_Store
 Thumbs.db
 Desktop.ini
-
 # Editor
 .vscode/
 !.vscode/extensions.json
@@ -62,6 +61,8 @@ Desktop.ini
 *.sln
 *.sw?
 *~
+*.tgz
+*.tsbuildinfo
 
 # TypeScript
 *.js.map

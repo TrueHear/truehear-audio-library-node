@@ -65,6 +65,14 @@
   ],
   "author": "@truehear team",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TrueHear/truehear-audio-library-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TrueHear/truehear-audio-library-node/issues"
+  },
+  "homepage": "https://github.com/TrueHear/truehear-audio-library-node#readme",
   "dependencies": {
     "node-gyp-build": "^4.8.4"
   },
